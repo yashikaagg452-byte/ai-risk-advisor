@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Light mode (fallback) */
+    --background: 0.1 0.02 250;
+    --foreground: 0.92 0.01 250;
+    --card: 0.16 0.02 250;
+    --card-foreground: 0.92 0.01 250;
+    --popover: 0.16 0.02 250;
+    --popover-foreground: 0.92 0.01 250;
+    --primary: 0.82 0.15 85;
+    --primary-foreground: 0.12 0.02 250;
+    --secondary: 0.23 0.02 250;
+    --secondary-foreground: 0.92 0.01 250;
+    --muted: 0.2 0.015 250;
+    --muted-foreground: 0.55 0.01 250;
+    --accent: 0.27 0.02 250;
+    --accent-foreground: 0.92 0.01 250;
+    --destructive: 0.63 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.27 0.02 250;
+    --input: 0.27 0.02 250;
+    --ring: 0.82 0.15 85;
+    /* Semantic */
+    --success: 0.65 0.2 145;
+    --warning: 0.75 0.18 80;
+    /* Chart colors */
+    --chart-1: 0.82 0.15 85;
+    --chart-2: 0.65 0.2 145;
+    --chart-3: 0.75 0.18 80;
+    --chart-4: 0.63 0.22 25;
+    --chart-5: 0.55 0.15 265;
+    /* Sidebar */
+    --sidebar: 0.14 0.02 260;
+    --sidebar-foreground: 0.92 0.01 250;
+    --sidebar-primary: 0.82 0.15 85;
+    --sidebar-primary-foreground: 0.12 0.02 250;
+    --sidebar-accent: 0.2 0.015 250;
+    --sidebar-accent-foreground: 0.92 0.01 250;
+    --sidebar-border: 0.27 0.02 250;
+    --sidebar-ring: 0.82 0.15 85;
+  }
+
+  .dark {
+    --background: 0.1 0.02 250;
+    --foreground: 0.92 0.01 250;
+    --card: 0.16 0.02 250;
+    --card-foreground: 0.92 0.01 250;
+    --popover: 0.16 0.02 250;
+    --popover-foreground: 0.92 0.01 250;
+    --primary: 0.82 0.15 85;
+    --primary-foreground: 0.12 0.02 250;
+    --secondary: 0.23 0.02 250;
+    --secondary-foreground: 0.92 0.01 250;
+    --muted: 0.2 0.015 250;
+    --muted-foreground: 0.55 0.01 250;
+    --accent: 0.27 0.02 250;
+    --accent-foreground: 0.92 0.01 250;
+    --destructive: 0.63 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.27 0.02 250;
+    --input: 0.27 0.02 250;
+    --ring: 0.82 0.15 85;
+    --success: 0.65 0.2 145;
+    --warning: 0.75 0.18 80;
+    --chart-1: 0.82 0.15 85;
+    --chart-2: 0.65 0.2 145;
+    --chart-3: 0.75 0.18 80;
+    --chart-4: 0.63 0.22 25;
+    --chart-5: 0.55 0.15 265;
+    --sidebar: 0.14 0.02 260;
+    --sidebar-foreground: 0.92 0.01 250;
+    --sidebar-primary: 0.82 0.15 85;
+    --sidebar-primary-foreground: 0.12 0.02 250;
+    --sidebar-accent: 0.2 0.015 250;
+    --sidebar-accent-foreground: 0.92 0.01 250;
+    --sidebar-border: 0.27 0.02 250;
+    --sidebar-ring: 0.82 0.15 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(
+      135deg,
+      oklch(0.1 0.02 250) 0%,
+      oklch(0.07 0.015 255) 100%
+    );
+    min-height: 100vh;
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 12px oklch(0.82 0.15 85 / 0.35);
+  }
+
+  .green-glow {
+    box-shadow: 0 0 12px oklch(0.65 0.2 145 / 0.35);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.35 0.02 250);
+    border-radius: 2px;
+  }
+
+  .typing-dot {
+    animation: typing-bounce 1.2s infinite;
+  }
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes typing-bounce {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.4;
+    }
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+}
